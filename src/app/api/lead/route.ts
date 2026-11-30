@@ -1,24 +1,6 @@
 import { Resend } from "resend";
-import { parseLead, type Lead } from "@/lib/lead";
-
-function formatLead(lead: Lead): string {
-  const when = new Date().toLocaleString("es-CL", { timeZone: "America/Santiago" });
-  const utm = Object.entries(lead.utm)
-    .map(([key, value]) => `  ${key}: ${value}`)
-    .join("\n");
-
-  return [
-    "Nueva solicitud de llamada desde orasalud.com",
-    "",
-    `Nombre: ${lead.name}`,
-    `Teléfono: ${lead.phone}`,
-    `Servicio: ${lead.service?.title ?? "No indicado"}`,
-    "",
-    `Fecha: ${when}`,
-    `Página: ${lead.pageUrl ?? "-"}`,
-    `UTM:${utm ? `\n${utm}` : " -"}`,
-  ].join("\n");
-}
+import { parseLead } from "@/lib/lead";
+import { leadHtml, leadText } from "@/lib/lead-email";
 
 export async function POST(request: Request) {
   let body: unknown;
@@ -39,7 +21,7 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "invalid_lead" }, { status: 400 });
   }
 
-  const text = formatLead(lead);
+  const text = leadText(lead);
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.LEAD_NOTIFY_EMAIL;
 
@@ -58,6 +40,8 @@ export async function POST(request: Request) {
     to: to.split(",").map((address) => address.trim()),
     subject: `Llamar a ${lead.name}${lead.service ? ` · ${lead.service.title}` : ""}`,
     text,
+    html: leadHtml(lead),
+    replyTo: process.env.LEAD_NOTIFY_EMAIL?.split(",")[0]?.trim(),
   });
 
   if (error) {
