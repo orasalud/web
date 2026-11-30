@@ -41,17 +41,17 @@ export const site = {
   domain: "orasalud.com",
 
   /** WhatsApp number in international format, digits only (no +, spaces or dashes). */
-  whatsappNumber: "56900000000",
+  whatsappNumber: "56933746524",
 
   phone: {
     /** Used for tel: links and structured data. International format with +. */
-    e164: "+56900000000",
+    e164: "+56933746524",
     /** How the number is shown on the page. */
-    display: "[+56 9 XXXX XXXX]",
+    display: "+56 9 3374 6524",
   },
 
   /** Contact email shown on /privacidad. */
-  contactEmail: "[correo de contacto]",
+  contactEmail: "juanqui@oragus.com",
 
   /**
    * Real photos only: no stock photos, AI-generated people or illustrations.
